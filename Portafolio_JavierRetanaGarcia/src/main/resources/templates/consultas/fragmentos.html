@@ -1,147 +1,143 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<body>
-    
-    <style>
-    .tarjeta-producto {
-        transition: transform 0.3s ease;
-    }
+    <body>
 
-    .tarjeta-producto:hover {
-        transform: scale(1.05);
-        z-index: 10;
-    }
-    </style>
+        <style>
+            .tarjeta-producto {
+                transition: transform 0.3s ease;
+            }
 
-    <section th:fragment="tabs" class="py-3">
+            .tarjeta-producto:hover {
+                transform: scale(1.05);
+                z-index: 10;
+            }
+        </style>
 
-        <ul class="nav nav-underline justify-content-center">
+        <section th:fragment="tabs" class="py-3">
+
+            <ul class="nav nav-underline justify-content-center">
 
 
-            <li class="nav-item">
+                <li class="nav-item">
 
-                <a th:href="@{/}"
-                   class="nav-link"
-                   th:classappend="${idCategoriaActual == null} ? 'active'">
+                    <a th:href="@{/}"
+                       class="nav-link"
+                       th:classappend="${idCategoriaActual == null} ? 'active'">
 
-                    Todas
+                        Todas
 
-                </a>
+                    </a>
 
-            </li>
+                </li>
 
-            <!-- CATEGORÍAS -->
-            <li th:each="c : ${categorias}"
-                class="nav-item">
+                <li th:each="c : ${categorias}"
+                    class="nav-item">
 
-                <a class="nav-link"
-                   th:href="@{/consultas/{id}(id=${c.idCategoria})}"
-                   th:classappend="${idCategoriaActual != null
-                                   and idCategoriaActual.equals(c.idCategoria)}
-                                   ? 'active'"
-                   th:text="${c.descripcion}">
-                </a>
+                    <a class="nav-link"
+                       th:href="@{/consultas/{id}(id=${c.idCategoria})}"
+                       th:classappend="${idCategoriaActual != null
+                       and idCategoriaActual.equals(c.idCategoria)}
+                       ? 'active'"
+                       th:text="${c.descripcion}">
+                    </a>
 
-            </li>
+                </li>
 
-        </ul>
+            </ul>
 
-    </section>
+        </section>
 
-    <section th:fragment="tarjetas(mostrarCarrito)"
-         class="container py-4">
+        <section th:fragment="tarjetas(mostrarCarrito)"
+                 class="container py-4">
 
-    <style>
-        .tarjeta-producto {
-            transition: transform 0.25s ease,
+            <style>
+                .tarjeta-producto {
+                    transition: transform 0.25s ease,
                         box-shadow 0.25s ease;
-        }
+                }
 
-        .tarjeta-producto:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.20);
-            z-index: 10;
-        }
+                .tarjeta-producto:hover {
+                    transform: scale(1.05);
+                    box-shadow: 0 8px 20px rgba(0,0,0,0.20);
+                    z-index: 10;
+                }
 
-        .imagen-producto {
-            height: 160px;
-            object-fit: contain;
-            padding: 12px;
-        }
+                .imagen-producto {
+                    height: 160px;
+                    object-fit: contain;
+                    padding: 12px;
+                }
 
-        .detalle-producto {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-    </style>
-
-
-    <p th:if="${productos == null or productos.empty}"
-       class="text-center">
-        No hay productos para mostrar.
-    </p>
+                .detalle-producto {
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            </style>
 
 
-    <div class="row row-cols-1 row-cols-sm-2
-                row-cols-md-3 row-cols-lg-4 g-3">
-
-        <div th:each="p : ${productos}"
-             class="col">
-
-            <div class="card tarjeta-producto h-100">
-
-                <!-- IMAGEN -->
-                <img th:if="${p.rutaImagen != null}"
-                     th:src="${p.rutaImagen}"
-                     th:alt="${p.descripcion}"
-                     class="card-img-top imagen-producto">
+            <p th:if="${productos == null or productos.empty}"
+               class="text-center">
+                No hay productos para mostrar.
+            </p>
 
 
-                <!-- NOMBRE -->
-                <div class="card-body text-center py-2">
+            <div class="row row-cols-1 row-cols-sm-2
+                 row-cols-md-3 row-cols-lg-4 g-3">
 
-                    <h6 class="card-title mb-0"
-                        th:text="${p.descripcion}">
-                    </h6>
+                <div th:each="p : ${productos}"
+                     class="col">
 
-                </div>
+                    <div class="card tarjeta-producto h-100">
+
+                        <img th:if="${p.rutaImagen != null}"
+                             th:src="${p.rutaImagen}"
+                             th:alt="${p.descripcion}"
+                             class="card-img-top imagen-producto">
+
+                        <div class="card-body text-center py-2">
+
+                            <h6 class="card-title mb-0"
+                                th:text="${p.descripcion}">
+                            </h6>
+
+                        </div>
+
+                        <div class="card-body border-top py-2">
+
+                            <small class="text-muted detalle-producto d-block"
+                                   th:text="${p.detalle}">
+                            </small>
+
+                        </div>
+
+                        <div class="card-footer bg-white">
+
+                            <div class="d-flex align-items-center
+                                 justify-content-between gap-2">
+
+                                <strong class="text-success">
+                                    [[${#numbers.formatCurrency(p.precio)}]]
+                                </strong>
 
 
-                <!-- DETALLE -->
-                <div class="card-body border-top py-2">
-
-                    <small class="text-muted detalle-producto d-block"
-                           th:text="${p.detalle}">
-                    </small>
-
-                </div>
+                                <span class="badge bg-success">
+                                    [[${p.existencias}]] unidades
+                                </span>
 
 
-                <!-- PRECIO / EXISTENCIAS / CARRITO -->
-                <div class="card-footer bg-white">
+                                <button th:if="${mostrarCarrito}"
+                                        type="button"
+                                        class="btn btn-primary btn-sm">
 
-                    <div class="d-flex align-items-center
-                                justify-content-between gap-2">
+                                    <i class="bi bi-cart-fill"></i>
 
-                        <strong class="text-success">
-                            [[${#numbers.formatCurrency(p.precio)}]]
-                        </strong>
+                                </button>
 
+                            </div>
 
-                        <span class="badge bg-success">
-                            [[${p.existencias}]] unidades
-                        </span>
-
-
-                        <button th:if="${mostrarCarrito}"
-                                type="button"
-                                class="btn btn-primary btn-sm">
-
-                            <i class="bi bi-cart-fill"></i>
-
-                        </button>
+                        </div>
 
                     </div>
 
@@ -149,12 +145,104 @@
 
             </div>
 
+        </section>
+
+        <section th:fragment="consultas" class="container py-3">
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                <div class="col">
+                    <div th:replace="~{consultas/fragmentos ::
+                         formConsulta('primary',
+                         'Consulta Derivada',
+                         '/consultas/consultaDerivada')}">
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div th:replace="~{consultas/fragmentos ::
+                         formConsulta('success',
+                         'Consulta JPQL',
+                         '/consultas/consultaJPQL')}">
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div th:replace="~{consultas/fragmentos ::
+                         formConsulta('warning',
+                         'Consulta SQL Nativa',
+                         '/consultas/consultaSQL')}">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div th:fragment="formConsulta(colorForm, textoForm, urlForm)">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-header text-white"
+                     th:classappend="'bg-' + ${colorForm}">
+
+                    <h5 class="mb-0" th:text="${textoForm}"></h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{${urlForm}}" method="post">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Precio inferior
+                            </label>
+
+                            <input type="number"
+                                   name="precioInf"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${precioInf}"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Precio superior
+                            </label>
+
+                            <input type="number"
+                                   name="precioSup"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${precioSup}"
+                                   required>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn w-100"
+                                th:classappend="'btn-' + ${colorForm}">
+
+                            <i class="bi bi-search"></i>
+                            Buscar
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
         </div>
 
-    </div>
-
-</section>
-
-</body>
+    </body>
 
 </html>

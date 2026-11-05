@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container my-4">
+
+            <h2 class="text-center mb-4">
+                Consultas de Productos
+            </h2>
+
+            <section th:replace="~{consultas/fragmentos :: consultas}">
+            </section>
+
+            <section class="mt-4">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-search"></i>
+                            Consulta Personalizada - Buscar por Descripción
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form th:action="@{/consultas/buscarDescripcion}"
+                              method="post">
+
+                            <div class="mb-3">
+
+                                <label for="descripcion"
+                                       class="form-label">
+                                    Descripción del producto
+                                </label>
+
+                                <input type="text"
+                                       id="descripcion"
+                                       name="descripcion"
+                                       class="form-control"
+                                       placeholder="Ejemplo: Monitor, Teclado..."
+                                       th:value="${descripcion}"
+                                       required>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-dark">
+
+                                <i class="bi bi-search"></i>
+                                Buscar Producto
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <hr class="my-4">
+
+            <h3 class="mb-3">
+                Resultados de la búsqueda
+            </h3>
+
+            <section th:replace="~{consultas/fragmentos :: tarjetas(false)}">
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>
