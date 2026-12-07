@@ -1,22 +1,38 @@
-// funcion para hacer un preview de una imagen 
 function mostrarImagen(input) {
+
     if (input.files && input.files[0]) {
+
         const imagen = input.files[0];
-        const maximo = 512 * 1024; //Se limita el tamaño a 512 Kb las imágenes.
+        const maximo = 512 * 1024;
+
         if (imagen.size <= maximo) {
-            var lector = new FileReader();
+
+            const lector = new FileReader();
+
             lector.onload = function (e) {
-                $('#blah').attr('src', e.target.result).height(200);
+
+                const preview = document.getElementById('blah');
+
+                if (preview) {
+                    preview.src = e.target.result;
+                    preview.height = 200;
+                }
             };
-            lector.readAsDataURL(input.files[0]);
+
+            lector.readAsDataURL(imagen);
+
         } else {
+
             alert("La imagen seleccionada es muy grande... no debe superar los 512 Kb!");
+            input.value = "";
+
         }
     }
 }
-let idCategoriaSeleccionada = null;
 
-// Cuando se abre el modal, guarda el ID de la categoría
+let idCategoriaSeleccionada = null;
+let idProductoSeleccionado = null;
+
 document.addEventListener('DOMContentLoaded', function () {
 
     const confirmModal = document.getElementById('confirmModal');
@@ -27,11 +43,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const button = event.relatedTarget;
 
-            idCategoriaSeleccionada =
-                    button.getAttribute('data-id');
+            idCategoriaSeleccionada = button.getAttribute('data-id');
 
-            const descripcion =
-                    button.getAttribute('data-descripcion');
+            const descripcion = button.getAttribute('data-descripcion');
 
             document.getElementById('modalDescripcion').textContent =
                     descripcion;
@@ -42,33 +56,6 @@ document.addEventListener('DOMContentLoaded', function () {
             );
         });
     }
-});
-
-
-// Se ejecuta al presionar Eliminar dentro del modal
-function confirmarEliminacion() {
-
-    if (idCategoriaSeleccionada !== null) {
-
-        window.location.href =
-                '/categoria/eliminar/' +
-                idCategoriaSeleccionada;
-
-    } else {
-
-        alert("No se pudo obtener el ID de la categoría.");
-    }
-}
-
-//Para quitar toast
-setTimeout(() => {
-    document.querySelectorAll('.toast').forEach(t => t.classList.remove('show'));
-}, 5000);
-
-
-let idProductoSeleccionado = null;
-
-document.addEventListener('DOMContentLoaded', function () {
 
     const confirmModalProducto =
             document.getElementById('confirmModalProducto');
@@ -98,21 +85,52 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
         );
     }
+
+    setTimeout(() => {
+
+        document.querySelectorAll('.toast').forEach(t => {
+            t.classList.remove('show');
+        });
+
+    }, 5000);
 });
 
+function confirmarEliminacion() {
 
-function confirmarEliminacionProducto() {
+    const formulario =
+            document.getElementById('formEliminarCategoria');
 
-    if (idProductoSeleccionado) {
+    if (idCategoriaSeleccionada !== null && formulario) {
 
-        window.location.href =
-                '/producto/eliminar/' +
-                idProductoSeleccionado;
+        formulario.action =
+                '/categoria/eliminar/' +
+                encodeURIComponent(idCategoriaSeleccionada);
+
+        formulario.submit();
 
     } else {
 
-        alert(
-            "No se pudo obtener el ID del producto."
-        );
+        alert("No se pudo obtener el ID o el formulario de la categoría.");
+
+    }
+}
+
+function confirmarEliminacionProducto() {
+
+    const formulario =
+            document.getElementById('formEliminarProducto');
+
+    if (idProductoSeleccionado !== null && formulario) {
+
+        formulario.action =
+                '/producto/eliminar/' +
+                encodeURIComponent(idProductoSeleccionado);
+
+        formulario.submit();
+
+    } else {
+
+        alert("No se pudo obtener el ID o el formulario del producto.");
+
     }
 }

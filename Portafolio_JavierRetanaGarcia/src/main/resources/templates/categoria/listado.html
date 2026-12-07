@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html xmlns:th="http://www.thymeleaf.org">
 
     <head th:replace="~{general/fragmentos :: head}"></head>
@@ -7,16 +6,18 @@
     <body>
 
         <header th:replace="~{general/fragmentos :: header}"></header>
-        
+
         <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
 
         <main class="container my-4">
 
-            <div class="mb-4">
-                <a th:href="@{/categoria/nuevo}"
+            <div class="mb-4" th:if="${esAdmin}">
+
+                <a th:href="@{/categoria/nuevo}" 
                    class="btn btn-primary">
                     + Agregar Categoría
                 </a>
+
             </div>
 
             <h3>Listado de Categorías</h3>
@@ -31,7 +32,7 @@
                             <th>Descripción</th>
                             <th>Imagen</th>
                             <th>Activo</th>
-                            <th>Acciones</th>
+                            <th th:if="${esAdmin}">Acciones</th>
                         </tr>
                     </thead>
 
@@ -52,7 +53,7 @@
 
                             <td th:text="${categoria.activo ? 'Sí' : 'No'}"></td>
 
-                            <td>
+                            <td th:if="${esAdmin}">
 
                                 <a th:href="@{/categoria/modificar/{id}(id=${categoria.idCategoria})}"
                                    class="btn btn-success btn-sm">
@@ -75,46 +76,55 @@
                     </tbody>
 
                 </table>
-                
-                <div class="modal fade"
-                     id="confirmModal"
-                     tabindex="-1"
-                     aria-labelledby="confirmModalLabel"
-                     aria-hidden="true">
 
-                    <div class="modal-dialog">
+            </div>
 
-                        <div class="modal-content">
+            <p>
+                Total de Categorías:
+                <strong th:text="${totalCategorias}"></strong>
+            </p>
 
-                            <div class="modal-header bg-danger text-white">
+            <div th:if="${esAdmin}"
+                 class="modal fade"
+                 id="confirmModal"
+                 tabindex="-1"
+                 aria-labelledby="confirmModalLabel"
+                 aria-hidden="true">
 
-                                <h5 class="modal-title"
-                                    id="confirmModalLabel">
-                                    Confirmar eliminación
-                                </h5>
+                <div class="modal-dialog">
 
-                                <button type="button"
-                                        class="btn-close"
-                                        data-bs-dismiss="modal"
-                                        aria-label="Cerrar">
-                                </button>
+                    <div class="modal-content">
 
-                            </div>
+                        <div class="modal-header bg-danger text-white">
 
-                            <div class="modal-body">
+                            <h5 class="modal-title" id="confirmModalLabel">
+                                Confirmar eliminación
+                            </h5>
 
-                                <p>
-                                    ¿Realmente desea eliminar la categoría
-                                    <strong id="modalDescripcion"></strong>?
-                                </p>
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Cerrar">
+                            </button>
 
-                                <p>
-                                    Esta acción no se puede reversar.
-                                </p>
+                        </div>
 
-                            </div>
+                        <div class="modal-body">
 
-                            <div class="modal-footer">
+                            <p>
+                                ¿Realmente desea eliminar la categoría
+                                <strong id="modalDescripcion"></strong>?
+                            </p>
+
+                            <p>Esta acción no se puede reversar.</p>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <form id="formEliminarCategoria"
+                                  th:action="@{/categoria/eliminar}"
+                                  method="post">
 
                                 <button type="button"
                                         class="btn btn-secondary"
@@ -128,24 +138,20 @@
                                     Eliminar
                                 </button>
 
-                            </div>
+                            </form>
 
                         </div>
+
                     </div>
+
                 </div>
 
             </div>
-
-            <p>
-                Total de Categorías:
-                <strong th:text="${totalCategorias}"></strong>
-            </p>
 
         </main>
 
         <footer th:replace="~{general/fragmentos :: footer}"></footer>
 
-        <script th:src="@{/js/rutinas.js}"></script>
     </body>
 
 </html>

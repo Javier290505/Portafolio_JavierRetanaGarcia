@@ -8,207 +8,157 @@
 
         <title>[[#{aplicacion.titulo}]]</title>
 
-        <!-- Bootstrap -->
         <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
               rel="stylesheet"/>
 
-        <!-- Bootstrap Icons -->
         <link th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}"
               rel="stylesheet"/>
 
     </head>
 
-
     <body>
-        <!-- fragmento 1 para Agregar categoria en ventana modal -->
-        <section th:fragment="agregar">
-            <!-- Button trigger modal -->
-            <div class='row py-4 mb-2 bg-light'>
-                <div class='col-md-1'></div>
-                <div class='col-md-3'>
-                    <button type="button" class="btn btn-primary"  sec:authorize="hasRole('ROLE_ADMIN')"
-                            data-bs-toggle="modal" data-bs-target="#agregarCategoriaModal">
-                        <i class="fa-solid fa-plus"></i> [[#{categoria.agregar}]]</button>
-                </div>
-            </div>
-            <!-- Modal -->
-            <div class="modal fade" id="agregarCategoriaModal"  tabindex="-1" 
-                 aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header bg-info text-white">
-                            <h1 class="modal-title fs-5" id="exampleModalLabel">
-                                <i class="fa-solid fa-layer-group"></i> [[#{categoria.agregar}]]</h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <form th:action='@{/categoria/guardar}' th:object='${categoria}'
-                              class='was-validated' enctype="multipart/form-data" method="post">
-                            <div class="modal-body">
-                                <div class='mb-3'>
-                                    <label>[[#{categoria.descripcion}]]</label>
-                                    <input type="text" name='descripcion' class='form-control' required="true"/></div>
-                                <div class='mb-3'>
-                                    <label>[[#{categoria.activo}]]</label>
-                                    <input type="checkbox" name='activo' class='form-check-input'/></div>
-                                <div class='mb-3'>
-                                    <label>[[#{categoria.imagen}]]</label>
-                                    <input type="file" name='imagenFile' onchange='mostrarImagen(this);'
-                                           class='form-control'/>
-                                    <img id='blah' src='#' alt='imagen de categoría' height="200"/></div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                    <i class="fa-solid fa-xmark"></i> [[#{accion.cerrar}]]</button>
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- ============================= -->
-        <!-- HEADER / MENÚ DE NAVEGACIÓN -->
-        <!-- ============================= -->
+        <section th:fragment="agregar"
+                 th:if="${esAdmin}">
 
-        <header th:fragment="header">
+            <div class="row py-4 mb-2 bg-light">
 
-            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="col-md-1"></div>
 
-                <div class="container">
+                <div class="col-md-3">
 
-                    <a class="navbar-brand"
-                       th:href="@{/}">
-                        [[#{aplicacion.titulo}]]
-                    </a>
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#agregarCategoriaModal">
 
-                    <button class="navbar-toggler"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#navbarNav">
-
-                        <span class="navbar-toggler-icon"></span>
+                        <i class="bi bi-plus-lg"></i>
+                        [[#{categoria.agregar}]]
 
                     </button>
 
-                    <div class="collapse navbar-collapse"
-                         id="navbarNav">
+                </div>
 
-                        <ul class="navbar-nav ms-auto">
+            </div>
 
-                            <!-- Categorías -->
-                            <li class="nav-item">
+            <div class="modal fade"
+                 id="agregarCategoriaModal"
+                 tabindex="-1"
+                 aria-labelledby="exampleModalLabel"
+                 aria-hidden="true">
 
-                                <a class="nav-link"
-                                   th:href="@{/categoria/listado}">
-                                    Categorías
-                                </a>
+                <div class="modal-dialog">
 
-                            </li>
+                    <div class="modal-content">
 
+                        <div class="modal-header bg-info text-white">
 
-                            <!-- Mis Autos -->
-                            <li class="nav-item">
+                            <h1 class="modal-title fs-5"
+                                id="exampleModalLabel">
 
-                                <a class="nav-link"
-                                   th:href="@{/ejemplo2}">
-                                    Mis Autos
-                                </a>
+                                <i class="bi bi-layers"></i>
+                                [[#{categoria.agregar}]]
 
-                            </li>
+                            </h1>
 
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close">
+                            </button>
 
-                            <!-- Multimedia -->
-                            <li class="nav-item">
+                        </div>
 
-                                <a class="nav-link"
-                                   th:href="@{/multimedia}">
-                                    Multimedia
-                                </a>
+                        <form th:action="@{/categoria/guardar}"
+                              th:object="${categoria}"
+                              class="was-validated"
+                              enctype="multipart/form-data"
+                              method="post">
 
-                            </li>
+                            <div class="modal-body">
 
+                                <div class="mb-3">
 
-                            <!-- iFrames -->
-                            <li class="nav-item">
+                                    <label>
+                                        [[#{categoria.descripcion}]]
+                                    </label>
 
-                                <a class="nav-link"
-                                   th:href="@{/iframes}">
-                                    iFrames
-                                </a>
+                                    <input type="text"
+                                           name="descripcion"
+                                           class="form-control"
+                                           required/>
 
-                            </li>
+                                </div>
 
+                                <div class="mb-3">
 
-                            <!-- Idiomas -->
-                            <li class="nav-item dropdown">
+                                    <label>
+                                        [[#{categoria.activo}]]
+                                    </label>
 
-                                <a class="nav-link dropdown-toggle"
-                                   href="#"
-                                   role="button"
-                                   data-bs-toggle="dropdown">
+                                    <input type="checkbox"
+                                           name="activo"
+                                           class="form-check-input"/>
 
-                                    [[#{plantilla.idioma}]]
+                                </div>
 
-                                </a>
+                                <div class="mb-3">
 
-                                <ul class="dropdown-menu">
+                                    <label>
+                                        [[#{categoria.imagen}]]
+                                    </label>
 
-                                    <li>
+                                    <input type="file"
+                                           name="imagenFile"
+                                           onchange="mostrarImagen(this);"
+                                           class="form-control"/>
 
-                                        <a class="dropdown-item"
-                                           th:href="@{/(lang=es)}">
-                                            Español
-                                        </a>
+                                    <img id="blah"
+                                         src="#"
+                                         alt="imagen de categoría"
+                                         height="200"/>
 
-                                    </li>
+                                </div>
 
-                                    <li>
+                            </div>
 
-                                        <a class="dropdown-item"
-                                           th:href="@{/(lang=en)}">
-                                            English
-                                        </a>
+                            <div class="modal-footer">
 
-                                    </li>
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
 
-                                    <li>
+                                    <i class="bi bi-x-lg"></i>
+                                    [[#{accion.cerrar}]]
 
-                                        <a class="dropdown-item"
-                                           th:href="@{/(lang=fr)}">
-                                            Français
-                                        </a>
+                                </button>
 
-                                    </li>
+                                <button type="submit"
+                                        class="btn btn-primary">
 
-                                    <li>
+                                    <i class="bi bi-floppy"></i>
+                                    [[#{accion.guardar}]]
 
-                                        <a class="dropdown-item"
-                                           th:href="@{/(lang=pt)}">
-                                            Português
-                                        </a>
+                                </button>
 
-                                    </li>
+                            </div>
 
-                                </ul>
-
-                            </li>
-
-                        </ul>
+                        </form>
 
                     </div>
 
                 </div>
 
-            </nav>
+            </div>
+
+        </section>
+
+        <header th:fragment="header">
+
+            <th:block th:replace="~{general/fragmentos :: header}">
+            </th:block>
 
         </header>
-
-
-        <!-- ============================= -->
-        <!-- FOOTER -->
-        <!-- ============================= -->
 
         <footer th:fragment="footer"
                 class="bg-info text-white py-3">
@@ -221,19 +171,13 @@
 
             </div>
 
+            <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+            </script>
 
-            <!-- JavaScript de Bootstrap -->
-            <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-
-            <!-- JavaScript del proyecto -->
-            <script th:src="@{/js/rutinas.js}"></script>
+            <script th:src="@{/js/rutinas.js}">
+            </script>
 
         </footer>
-
-
-        <!-- ============================= -->
-        <!-- TOAST DE MENSAJES -->
-        <!-- ============================= -->
 
         <section th:fragment="mostrarToast">
 
@@ -241,9 +185,6 @@
                  aria-atomic="true"
                  class="position-fixed top-50 start-50 translate-middle"
                  style="z-index: 1080;">
-
-
-                <!-- Mensaje de ERROR -->
 
                 <div th:if="${error}"
                      class="toast show"
@@ -261,7 +202,6 @@
                         </strong>
 
                     </div>
-
 
                     <div class="toast-body">
 
@@ -285,9 +225,6 @@
 
                 </div>
 
-
-                <!-- Mensaje CORRECTO -->
-
                 <div th:if="${todoOk}"
                      class="toast show"
                      role="status"
@@ -304,7 +241,6 @@
                         </strong>
 
                     </div>
-
 
                     <div class="toast-body">
 

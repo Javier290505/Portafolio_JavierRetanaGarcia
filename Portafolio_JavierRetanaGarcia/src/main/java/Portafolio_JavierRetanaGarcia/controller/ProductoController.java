@@ -74,6 +74,7 @@ public class ProductoController {
             Model model) {
 
         Producto producto = new Producto();
+
         producto.setIdProducto(idProducto);
 
         producto = productoService.getProducto(producto);
@@ -86,12 +87,13 @@ public class ProductoController {
         return "/producto/modifica";
     }
 
-    @GetMapping("/eliminar/{idProducto}")
+    @PostMapping("/eliminar/{idProducto}")
     public String productoEliminar(
             @PathVariable Long idProducto,
             RedirectAttributes redirectAttributes) {
 
         Producto producto = new Producto();
+
         producto.setIdProducto(idProducto);
 
         productoService.delete(producto);

@@ -38,56 +38,68 @@ public class CategoriaController {
 
     @GetMapping("/nuevo")
     public String categoriaNuevo(Categoria categoria) {
+
         return "/categoria/modifica";
     }
 
     @PostMapping("/guardar")
-public String categoriaGuardar(Categoria categoria,
-        RedirectAttributes redirectAttributes) {
+    public String categoriaGuardar(
+            Categoria categoria,
+            RedirectAttributes redirectAttributes) {
 
-    boolean nuevo = categoria.getIdCategoria() == null;
+        boolean nuevo = categoria.getIdCategoria() == null;
 
-    categoriaService.save(categoria);
+        categoriaService.save(categoria);
 
-    if (nuevo) {
-        redirectAttributes.addFlashAttribute(
-                "todoOk",
-                "La categoría se guardó correctamente."
-        );
-    } else {
-        redirectAttributes.addFlashAttribute(
-                "todoOk",
-                "La categoría se actualizó correctamente."
-        );
+        if (nuevo) {
+
+            redirectAttributes.addFlashAttribute(
+                    "todoOk",
+                    "La categoría se guardó correctamente."
+            );
+
+        } else {
+
+            redirectAttributes.addFlashAttribute(
+                    "todoOk",
+                    "La categoría se actualizó correctamente."
+            );
+
+        }
+
+        return "redirect:/categoria/listado";
     }
 
-    return "redirect:/categoria/listado";
-}
-
     @GetMapping("/modificar/{idCategoria}")
-    public String categoriaModificar(Categoria categoria, Model model) {
+    public String categoriaModificar(
+            Categoria categoria,
+            Model model) {
+
         categoria = categoriaService.getCategoria(categoria);
+
         model.addAttribute("categoria", categoria);
 
         return "/categoria/modifica";
     }
 
- @GetMapping("/eliminar/{idCategoria}")
-public String categoriaEliminar(@PathVariable Long idCategoria,
-        RedirectAttributes redirectAttributes) {
+    @PostMapping("/eliminar/{idCategoria}")
+    public String categoriaEliminar(
+            @PathVariable Long idCategoria,
+            RedirectAttributes redirectAttributes) {
 
-    Categoria categoria = new Categoria();
-    categoria.setIdCategoria(idCategoria);
+        Categoria categoria = new Categoria();
 
-    categoriaService.delete(categoria);
+        categoria.setIdCategoria(idCategoria);
 
-    redirectAttributes.addFlashAttribute(
-            "todoOk",
-            "La categoría se eliminó correctamente."
-    );
+        categoriaService.delete(categoria);
 
-    return "redirect:/categoria/listado";
-}
+        redirectAttributes.addFlashAttribute(
+                "todoOk",
+                "La categoría se eliminó correctamente."
+        );
+
+        return "redirect:/categoria/listado";
+    }
 }
 
 
